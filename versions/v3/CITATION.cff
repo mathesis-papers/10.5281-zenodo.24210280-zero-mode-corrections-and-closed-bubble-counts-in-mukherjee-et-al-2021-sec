@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Zero-mode corrections and closed bubble counts in Mukherjee et al. (2021, Sec. III, p. 7, third paragraph): extending Hoshino (2007) and Brown–Hoshino (2008)"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-14"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy?version=3"
+license: "CC-BY-4.0"

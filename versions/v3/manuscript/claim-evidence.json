@@ -1,0 +1,248 @@
+{
+  "claims": [
+    {
+      "claim_label": "thm:count",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "thm:count",
+          "path": "note.tex",
+          "scope": "The marked-centre/positive-composition bijection proves the formula for every allowed length and energy."
+        },
+        {
+          "declaration": "D5.S3.Quantum.SpinChains.BubbleEigenstateDegeneracy.result",
+          "kind": "lean_source",
+          "scope": "The exact labelled admissible-centre count in thm:count; the physical interpretation and later corollaries have the separate written proofs stated above.",
+          "source_revision": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+          "url": "https://github.com/the-omega-institute/trureturing/blob/f7ba557ae2a5d2c3a3a519e0713d65ac86af2973/D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.lean"
+        },
+        {
+          "declaration": "D5.S3.Combinatorics.Geometry.MiuraRunCompositions.positive_lengths_card",
+          "kind": "lean_source",
+          "scope": "Positive indexed compositions of N into r parts number binomial(N-1,r-1) when 1<=r<=N.",
+          "source_revision": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+          "url": "https://github.com/the-omega-institute/trureturing/blob/f7ba557ae2a5d2c3a3a519e0713d65ac86af2973/D5/S3/Combinatorics/Geometry/MiuraRunCompositions.lean"
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "Exhaustive centre masks and admissible labels for L=5..22; the weighted recurrence for L=5..300; all 13 Table I entries."
+        }
+      ],
+      "hypotheses": "Integer L>=5 and E; labelled cycle sites, minimum cyclic centre gap five; translations distinct; vacuum included.",
+      "posing_locator": "Sec. III, p. 7, third paragraph; Table I.",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "D_L(E) = 1_(E=0) + sum_(n=1)^floor(L/5) (L/n)*binomial(L-4n-1,n-1)*b_n(E), where b_n(E)=binomial(n,(n+E)/2) when |E|<=n and n+E is even, and zero otherwise."
+    },
+    {
+      "claim_label": "cor:spacing",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:spacing",
+          "path": "note.tex",
+          "scope": "The identical marked-centre bijection uses r_i=d_i-(s-1)."
+        }
+      ],
+      "hypotheses": "Integers s>=2, L>=s and E; the same two energy labels and labelled-site convention.",
+      "posing_locator": "Ordinary-gap extension; Guo (2007), p. 1, attributes the spacing coefficient to Kaplansky (1943).",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "For minimum cyclic gap s, replace 4 by s-1 and floor(L/5) by floor(L/s) in the count."
+    },
+    {
+      "claim_label": "cor:lower",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:lower",
+          "path": "note.tex",
+          "scope": "Five full packings, the central-binomial bound, an explicit product estimate and one-centre deletion establish both energy parities."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "Full-packing bounds for multiples of five through L=300 and the two-parity coefficient bounds for L=10m, 1<=m<=30."
+        }
+      ],
+      "hypotheses": "q>=1, 0<=k<=q; for the second bound m>=1, integer |h|<=m/4 and delta in {0,1}.",
+      "posing_locator": "Sec. III, p. 7, full-packing argument and near-zero growth.",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "D_(5q)(2k-q)>=5*binomial(q,k). Also D_(10m)(2h+delta)>=5*4^m/(2m+1)*exp(-4*h^2/m)."
+    },
+    {
+      "claim_label": "prop:correction",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "prop:correction",
+          "path": "note.tex",
+          "scope": "The finite integer comparison 7*46868350 < 5*2^28, together with pi<4 and e>2, proves the counterexample; a polynomial-edge family establishes the asymptotic obstruction."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "Exact integer count and rational comparison for L=100, E=18."
+        }
+      ],
+      "hypotheses": "The displayed Eq. (3.7) of arXiv:2106.14897v3; q=20, k=19.",
+      "posing_locator": "Sec. III, Eq. (3.7).",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "D_100(18)=46868350, smaller than the positive-exponent expression printed in Eq. (3.7). The exact full-packing binomial inequality replaces that expression."
+    },
+    {
+      "claim_label": "cor:balanced",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:balanced",
+          "path": "note.tex",
+          "scope": "Parity-run compositions and cyclic gaps count placements; the independent-fragment spectrum gives the central-binomial fixed-field multiplicity."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "Balanced placements for even L=6..24 and Table II values 65,91,151."
+        }
+      ],
+      "hypotheses": "Even L; r>=1; binomial coefficients with invalid top/bottom equal zero; r even-centred and r odd-centred admissible bubbles.",
+      "posing_locator": "Sec. VI.A, Eq. (6.9), Table II; the spatial factor is a consequence rather than a posed conjecture.",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "B_(L,r)=(L/2)*sum_(k=1)^r (1/k)*binomial(r-1,k-1)^2*binomial(L/2-4r+k-1,2r-1). Balanced fragments contribute 1+sum_r B_(L,r)*binomial(2r,r) zero modes at every real field."
+    },
+    {
+      "claim_label": "cor:catalan",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:catalan",
+          "path": "note.tex",
+          "scope": "Conjugation gives H3=2Jx, Hs=6Jz+dI. Surjectivity of the raising map on weight zero gives the Catalan nullity; commutators exclude common zero vectors when d is nonzero."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "Exact rational raising-map ranks for n=2,4,6,8."
+        }
+      ],
+      "hypotheses": "Even L; admissible fragments with r centres of each site parity; simultaneous zero modes are distinguished from fixed-field zero modes.",
+      "posing_locator": "Sec. VI.A, Table III.",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "A balanced fragment with 2r centres has dim(ker H3 intersect ker Hs)=binomial(2r,r)/(r+1); the bubble subspace has 1+sum_r B_(L,r)*Catalan(r) simultaneous zero modes."
+    },
+    {
+      "claim_label": "cor:resonance",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:resonance",
+          "path": "note.tex",
+          "scope": "The tensor-product one-spin spectrum proves the full fragment formula and the sign-sensitive resonance criterion. At fixed L the exceptional nonzero fields form a finite set."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "All 256 physical basis states and 2048 H3 transitions of the selected L=48 fragment, including its staggered diagonal entries."
+        }
+      ],
+      "hypotheses": "Even L; n admissible centres; d=n_odd-n_even; 0<=k<=n. The resonance criterion concerns d!=0 and Delta!=0.",
+      "posing_locator": "Sec. VI.A, p. 11, first paragraph; Eq. (6.4).",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "E_(n,d,k)(Delta)=sqrt(4+9*Delta^2)*(2k-n)/2+Delta*d/2 with multiplicity binomial(n,k). An imbalanced zero mode at nonzero field occurs exactly when s=2k-n is nonzero, d^2>9*s^2, Delta^2=4*s^2/(d^2-9*s^2), and s*Delta*d<0. At L=48, centres 1,7,13,19,25,31,37,43 and Delta=2/sqrt(7) give 56 zero modes."
+    },
+    {
+      "claim_label": "cor:exhaustion",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:exhaustion",
+          "path": "note.tex",
+          "scope": "The authors' k=0 dispersive u/v orbit has 28 distinct basis states and support disjoint from all bubble supports. Its two signed sums provide the extra eigenvectors."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "The 28-state L=14 orbit, its H3 image and disjointness from every bubble support."
+        }
+      ],
+      "hypotheses": "The source Hamiltonian H3 on the even length-14 periodic chain.",
+      "posing_locator": "Sec. III, p. 7, all-length exhaustion conjecture; Sec. IV, Eqs. (4.2)-(4.4).",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "At L=14 the full Hamiltonian has multiplicity at least 36 at each energy +2 and -2, whereas the bubble subspace has exactly 35."
+    },
+    {
+      "claim_label": "cor:dynamics",
+      "evidence": [
+        {
+          "kind": "written_proof",
+          "label": "cor:dynamics",
+          "path": "note.tex",
+          "scope": "Exponentiating the two-state Pauli-x block supplies the relative phase; the two block magnetizations supply the constant offset. Product formulas follow for separated centres."
+        },
+        {
+          "kind": "finite_computation",
+          "path": "verification.json",
+          "programs": [
+            "verify.py",
+            "verify_siblings.py"
+          ],
+          "scope": "The single-bubble staggered magnetization at t=0."
+        }
+      ],
+      "hypotheses": "An initial single X1 bubble in an even periodic chain; the stated Hamiltonian normalization.",
+      "posing_locator": "Sec. VII, Eqs. (7.1) and (7.4).",
+      "posing_source": "https://arxiv.org/abs/2106.14897v3",
+      "statement": "exp(-it H3)|X1,j> = cos(t)|X1,j> - i*sin(t)|X2,j>; M_s(t)=(-1)^(j+1)*(1+3*cos(2t))."
+    }
+  ],
+  "note_id": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy",
+  "prior_enumeration": [
+    {
+      "authors": "Richard Hoshino",
+      "locator": "Sec. 2.1, Theorem 2.3, pp. 12-14",
+      "scope": "Cycle-power independence polynomial specialized by z+z^(-1).",
+      "url": "https://www.mscs.dal.ca/~hoshino/mythesis.pdf",
+      "year": 2007
+    },
+    {
+      "authors": "Jason Brown and Richard Hoshino",
+      "locator": "Theorem 3.3, p. 2295; proof pp. 2296-2297; online 11 September 2008",
+      "scope": "The same cycle-power polynomial and recurrence before the spin-energy specialization.",
+      "url": "https://doi.org/10.1016/j.disc.2008.05.003",
+      "year": 2009
+    }
+  ],
+  "revision": 3,
+  "unresolved": [
+    "Full-spectrum extremal-energy exhaustion for even L>=16.",
+    "Non-bubble integer-state growth, entanglement and Floquet sectors.",
+    "The general-step purely bijective separation problem mentioned by Guo."
+  ]
+}

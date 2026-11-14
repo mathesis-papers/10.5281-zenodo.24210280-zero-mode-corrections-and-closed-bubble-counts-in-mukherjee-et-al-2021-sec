@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "claims": [
+        "thm:count",
+        "cor:lower",
+        "prop:correction"
+      ],
+      "description": "Exact centre-mask enumeration, recurrence, source table entries and binomial bounds.",
+      "kind": "computation",
+      "path": "verify.py"
+    },
+    {
+      "claims": [
+        "cor:balanced",
+        "cor:catalan",
+        "cor:resonance",
+        "cor:exhaustion",
+        "cor:dynamics"
+      ],
+      "description": "Exact parity placement counts, raising-map ranks and physical fragment identities.",
+      "kind": "computation",
+      "path": "verify_siblings.py"
+    },
+    {
+      "claims": [
+        "thm:count",
+        "cor:lower",
+        "prop:correction",
+        "cor:balanced",
+        "cor:catalan",
+        "cor:resonance",
+        "cor:exhaustion",
+        "cor:dynamics"
+      ],
+      "description": "Deterministic integer/rational results for the finite ranges stated in each claim.",
+      "kind": "certificate",
+      "path": "verification.json"
+    },
+    {
+      "claims": [
+        "thm:count",
+        "cor:spacing",
+        "cor:lower",
+        "prop:correction",
+        "cor:balanced",
+        "cor:catalan",
+        "cor:resonance",
+        "cor:exhaustion",
+        "cor:dynamics"
+      ],
+      "description": "Claim hypotheses and locators, with separate written-proof, finite-computation and pinned Lean-declaration scopes.",
+      "kind": "supplement",
+      "path": "claim-evidence.json"
+    }
+  ],
+  "schema_version": 1
+}

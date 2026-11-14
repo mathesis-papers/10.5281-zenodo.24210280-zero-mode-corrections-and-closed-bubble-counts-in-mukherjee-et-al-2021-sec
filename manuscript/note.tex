@@ -1,0 +1,545 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\title{Zero-mode corrections and closed bubble counts in\\
+Mukherjee et al.\ (2021, Sec.~III, p.~7, third paragraph):\\
+extending Hoshino (2007) and Brown--Hoshino (2008)}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{November 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Extending the cycle enumerator of Hoshino (2007) and Brown--Hoshino
+(2008), we give the closed bubble degeneracy sought by Mukherjee,
+Banerjee, Sengupta and Sen (2021, Sec.~III, p.~7, third paragraph).
+A marked-centre gap bijection counts every integer energy on a labelled
+cycle, and a parity refinement counts the balanced fragments contributing
+zero modes in a staggered field. Their simultaneous zero modes have
+Catalan multiplicities. The field-dependent spectrum gives an imbalanced
+fragment with 56 zero modes at $L=48$, $\Delta=2/\sqrt7$, correcting the
+unrestricted disappearance statement in Sec.~VI.A. We also correct the
+printed Eq.~(3.7) and show that the authors' own dispersive construction
+contradicts the literal all-length exhaustion conjecture at $L=14$.
+\end{abstract}
+
+\section{The counting question and its answer}
+Mukherjee et al.\ construct localized bubble eigenstates in a constrained
+spin chain. Their third paragraph on p.~7 of Sec.~III states that
+\emph{a closed form expression} for the degeneracy is lacking
+\cite{mbss}; Theorem~\ref{thm:count} supplies it.
+Their three-site units require two down spins between successive units,
+so their centres have clockwise gaps at least five. This reduces the
+question to circular spacing followed by a two-colour assignment.
+The spacing coefficient below is the $p=4$ case of Kaplansky's (1943)
+classical formula, stated in \cite[p.~1]{guo}. More directly,
+Hoshino \cite[Thm.~2.3, pp.~12--14]{hoshino} and Brown--Hoshino
+\cite[Thm.~3.3, p.~2295]{bh} give the independence polynomial of the
+fourth power of a cycle. Its specialization
+\begin{equation}\label{eq:prior}
+ D_L(E)=[z^E]I(C_L^4,z+z^{-1})
+\end{equation}
+is exactly Theorem~\ref{thm:count}; the proof below is an alternative
+marked-gap proof. The thesis is dated 15 October 2007; the journal
+article was available online 11 September 2008 and appeared in 2009.
+The uncoloured sum over centre number also appears in Kong's
+OEIS A058368, whose first recorded revision is dated 16 May 2003
+\cite{oeis}. The parity refinement and the source-specific corrections
+below extend this established enumeration.
+
+Sites are the distinguished elements of $\Z/L\Z$; translations are
+counted separately. A centre set $B$ is admissible if every clockwise
+distance between distinct centres is at least five. Equivalently, its
+successive cyclic gaps are at least five when $|B|\geq2$.
+For one centre its single cyclic gap is $L$.
+Each centre is labelled $X$ or $Y$, with energies $+1$ and $-1$,
+respectively. Let $D_L(E)$ count such labelled configurations of total
+energy $E\in\Z$, including the empty configuration at energy zero.
+Write
+\[
+ b_n(E)=
+ \begin{cases}\displaystyle\binom n{(n+E)/2},& |E|\leq n,
+             \quad n+E\equiv0\pmod2,\\[3pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+\begin{theorem}\label{thm:count}
+For every integer $L\geq5$ and $E\in\Z$,
+\begin{equation}\label{eq:main}
+ D_L(E)=\ind_{E=0}+\sum_{n=1}^{\lfloor L/5\rfloor}
+ \frac L n\binom{L-4n-1}{n-1}b_n(E).
+\end{equation}
+In particular, the placement coefficient
+\begin{equation}\label{eq:placement}
+ A_{L,n}=\frac L n\binom{L-4n-1}{n-1}
+        =\frac L{L-4n}\binom{L-4n}{n}
+ \qquad(1\leq n\leq\lfloor L/5\rfloor)
+\end{equation}
+is an integer.
+\end{theorem}
+
+\begin{proof}
+For a nonempty admissible set with $n$ centres, mark one centre $a$ and
+list the clockwise gaps from that centre as $d_1,\ldots,d_n$.
+Their sum is $L$, and each is at least five; the singleton case uses
+$d_1=L\geq5$. Thus $5n\leq L$. Set $r_i=d_i-4$. The $r_i$ are positive
+integers summing to $L-4n$. Conversely, given a site $a$ and such an
+ordered composition, put centres at $a$ and at the first $n-1$ partial
+sums of $r_i+4$, taken clockwise from $a$. The partial sums are strictly
+increasing and smaller than $L$, so the centres are distinct. Every
+distance between distinct centres is a nonempty sum of successive gaps
+and is at least five. Reading the gaps recovers the original data.
+This is a bijection between marked placements and pairs consisting
+of a site and a positive composition of $L-4n$ into $n$ parts.
+
+Choosing the $n-1$ cuts among $L-4n-1$ positions counts those compositions.
+Consequently,
+\[
+ n A_{L,n}=L\binom{L-4n-1}{n-1}.
+\]
+Division is exact because each placement has exactly $n$ marked versions,
+even when it has rotational symmetry. The second expression in
+\eqref{eq:placement} follows from
+$\binom{M-1}{n-1}=n\binom Mn/M$, with $M=L-4n\geq n>0$.
+For a fixed placement, energy $E$ requires exactly $(n+E)/2$ labels $X$.
+There are $b_n(E)$ choices. Summing over $n$ and adding the empty set
+proves \eqref{eq:main}.
+\end{proof}
+
+\paragraph{Relation to the spin chain.}
+The source's normalized Hamiltonian interchanges
+$X_{1,j}=\uparrow_{j-1}\downarrow_j\uparrow_{j+1}$ and
+$X_{2,j}=\downarrow_{j-1}\uparrow_j\downarrow_{j+1}$, with down-spin
+projectors at $j-2,j+2$ \cite[Eqs.~(2.1), (3.1)--(3.5)]{mbss}.
+For separated centres, the only pairs of up spins at distance two
+are those within an $X_1$ block. A single up spin in an $X_2$ block
+can also be interchanged, while the opposite up spin blocks a
+single-site interchange inside an $X_1$ block. Hence each centre set
+has the fragment Hamiltonian $\sum_{j\in B}\tau_j^x$.
+Its tensor-product eigenbasis uses
+$X_j=(X_{1,j}+X_{2,j})/\sqrt2$ and
+$Y_j=(X_{1,j}-X_{2,j})/\sqrt2$.
+The computational-basis support determines the centres uniquely:
+an isolated up spin identifies an $X_2$ centre and a pair at distance
+two identifies an $X_1$ centre; different blocks have up-spin distances
+at least three across their boundary. Thus different centre sets have
+disjoint supports, and these eigenstates are counted by $D_L(E)$.
+The source assumes even $L$; the combinatorial theorem itself also holds
+for odd $L\geq5$.
+
+\begin{corollary}\label{cor:spacing}
+For minimum cyclic gap $s\geq2$ and $L\geq s$, the same energy count holds
+with $4$ replaced by $s-1$ and $\lfloor L/5\rfloor$ by $\lfloor L/s\rfloor$.
+\end{corollary}
+\begin{proof}
+In the marked-centre bijection replace $r_i=d_i-4$ by
+$r_i=d_i-(s-1)$. The positive composition has total $L-(s-1)n$;
+the label count is unchanged. This is the labelled extension of the
+classical spacing coefficient of Kaplansky, as stated by Guo
+\cite[p.~1]{guo}.
+\end{proof}
+
+\section{Consequences and the printed lower bound}
+The label interchange $X\leftrightarrow Y$ gives $D_L(E)=D_L(-E)$.
+Equation \eqref{eq:main} also gives $D_L(E)=0$ for
+$|E|>\lfloor L/5\rfloor$. At $q=\lfloor L/5\rfloor$, only the term
+$n=q$ contributes to $D_L(\pm q)$, so
+\begin{equation}\label{eq:edge}
+ D_L(\pm q)=\frac L q\binom{L-4q-1}{q-1}.
+\end{equation}
+These statements concern the bubble subspace, not the complete spectrum.
+
+\begin{corollary}\label{cor:lower}
+If $L=5q$ and $q\geq1$, exactly five centre sets contain $q$ bubbles,
+and
+\begin{equation}\label{eq:lower}
+ D_{5q}(2k-q)\geq5\binom qk\quad(0\leq k\leq q).
+\end{equation}
+In particular, $D_{10m}(0)\geq5\binom{2m}m
+\geq5\,4^m/(2m+1)$ for $m\geq1$.
+More generally, for $h\in\Z$ with $|h|\leq m/4$ and $\delta\in\{0,1\}$,
+\begin{equation}\label{eq:window}
+ D_{10m}(2h+\delta)\geq\frac{5\,4^m}{2m+1}\exp(-4h^2/m).
+\end{equation}
+\end{corollary}
+\begin{proof}
+All $q$ gaps must equal five, so the centre sets are the five residue
+classes modulo five. Equivalently, $A_{5q,q}=5$ in
+\eqref{eq:placement}. Choosing $k$ of these centres to be $X$ proves
+\eqref{eq:lower}. The central binomial coefficient is the largest
+of the $2m+1$ coefficients whose sum is $4^m$, proving the last bound.
+For $1\leq h\leq m/4$, the ratio of the off-centre to central
+coefficient is
+\[
+ \frac{\binom{2m}{m+h}}{\binom{2m}m}
+ =\prod_{j=1}^h\frac{m-j+1}{m+j}
+ \geq(1-2h/m)^h\geq\exp(-4h^2/m).
+\]
+The final inequality uses $\log(1-x)\geq-2x$ for $0\leq x\leq1/2$,
+obtained by integrating $1/(1-x)\leq2$ on that interval.
+The case $h=0$ is the central bound, and negative $h$ follows by symmetry.
+For odd energy, delete one centre from a full packing. The five packings
+give $10m$ distinct sets of size $2m-1$. Their contribution at $2h+1$ is
+\[
+ 10m\binom{2m-1}{m+h}
+ =5(m-h)\binom{2m}{m+h}\geq5\binom{2m}{m+h},
+\]
+since $|h|\leq m/4$ implies $m-h\geq1$. The same coefficient bound applies.
+\end{proof}
+For even $q$, the five-packings-times-binomial argument is already
+given in \cite[Sec.~III, p.~7, before Eq.~(3.7)]{mbss}.
+The estimates above make its near-zero growth conclusion precise
+for both energy parities and extend the combinatorial bound to odd $q$.
+
+\begin{proposition}\label{prop:correction}
+The positive-exponent expression in \cite[Eq.~(3.7)]{mbss},
+\begin{equation}\label{eq:printed}
+ R(q,k)=5\,2^q\sqrt{\frac2{\pi q}}
+       \exp\!\left(2q\left(\frac kq-\frac12\right)^2\right),
+\end{equation}
+is not a lower bound for $D_{5q}(2k-q)$ throughout the stated energy
+range. An exact replacement is \eqref{eq:lower}.
+\end{proposition}
+\begin{proof}
+Take $q=20$, $k=19$, so $L=100$, $E=18$. Only $n=18,20$ occur in
+\eqref{eq:main}, and
+\[
+ D_{100}(18)=\frac{100}{18}\binom{27}{17}+5\binom{20}{19}
+           =46\,868\,350.
+\]
+Since $\pi<4$ and $e>2$,
+$\sqrt{1/(10\pi)}>1/7$ and $\exp(81/10)>2^8$. Therefore
+\[
+ R(20,19)>\frac{5\,2^{28}}7>46\,868\,350,
+\]
+contradicting the printed lower-bound inequality.
+This is also an asymptotic obstruction, not a small-size effect.
+For even $q\to\infty$, take $k=q-1$. The exact value is
+\[
+ D_{5q}(q-2)=\frac{5q}{q-2}\binom{q+7}{10}+5q=O(q^{10}),
+\]
+whereas $R(q,q-1)$ is a positive constant times
+$q^{-1/2}\exp((\log2+1/2)q+2/q)$, which exceeds every polynomial.
+Both $q$ and $k$ tend to infinity along this sequence.
+\end{proof}
+The exact binomial bound \eqref{eq:lower} retains the source's
+exponential-in-size conclusion without the positive-exponent
+approximation: for every fixed $C>0$, \eqref{eq:window} gives
+$D_{10m}(2h+\delta)\geq5e^{-4C^2}4^m/(2m+1)$ uniformly for
+$|h|\leq C\sqrt m$ once $m\geq16C^2$.
+
+\section{Parity refinement and staggered-field zero modes}
+Throughout this section $L$ is even, sites are numbered $1,\ldots,L$,
+and $H_\Delta=H_3+(\Delta/2)H_s$, where
+$H_s=\sum_j(-1)^j\sigma_j^z$ as in \cite[Eqs.~(6.1), (6.3)]{mbss}.
+Let $B_{L,r}$ count admissible centre sets with $r$ even and $r$ odd
+centres. Set $\binom ab=0$ when $a<b$ or $a<0$.
+
+\begin{corollary}\label{cor:balanced}
+For $r\geq1$,
+\begin{equation}\label{eq:balanced}
+ B_{L,r}=\frac L2\sum_{k=1}^r\frac1k
+   \binom{r-1}{k-1}^{\!2}
+   \binom{L/2-4r+k-1}{2r-1}.
+\end{equation}
+The balanced bubble fragments, together with the vacuum, contribute
+\begin{equation}\label{eq:balancedzero}
+ Z_L^{\rm bal}=1+\sum_{r=1}^{\lfloor L/10\rfloor}
+ B_{L,r}\binom{2r}r
+\end{equation}
+zero modes for every real $\Delta$. In particular,
+$Z_{16}^{\rm bal}=65$, $Z_{18}^{\rm bal}=91$, and $Z_{20}^{\rm bal}=151$,
+the lower-bound column of \cite[Table~II]{mbss}.
+\end{corollary}
+\begin{proof}
+Mark a centre in a balanced set, and record its $2r$ cyclic centre
+parities. There are $k$ runs of each parity for some $1\leq k\leq r$.
+The number of indexed binary parity words with these run counts is
+$(2r/k)\binom{r-1}{k-1}^2$: marking the first site of an even run
+gives $2r$ choices for its index and two positive compositions of $r$
+into $k$ parts; each indexed word has $k$ such marks.
+The $2k$ gaps changing parity are odd and at least five; the other
+$2r-2k$ are even and at least six. After their minimum total
+$12r-2k$ is removed, the remaining $L-12r+2k$ sites are distributed
+in pairs among $2r$ gaps. Stars and bars gives the final binomial
+in \eqref{eq:balanced}. Each initial parity has $L/2$ possible
+starting sites. Dividing the marked count by $2r$ proves the formula.
+For balanced fragments the one-centre eigenvalues are
+$\pm\sqrt{1+9\Delta^2/4}$ with zero net scalar shift, so exactly
+$\binom{2r}r$ choices sum to zero. This also proves the source's
+per-fragment identity in Eq.~(6.9), without its unnecessary
+$L\gg n$ qualification once an admissible placement is fixed.
+\end{proof}
+
+\begin{corollary}\label{cor:catalan}
+In a balanced fragment with $2r$ centres, the dimension of
+$\ker H_3\cap\ker H_s$ is the Catalan number
+\begin{equation}\label{eq:catalan}
+ C_r=\binom{2r}r-\binom{2r}{r+1}
+     =\frac1{r+1}\binom{2r}r.
+\end{equation}
+Thus the bubble subspace has exactly
+$1+\sum_{r\geq1}B_{L,r}C_r$ simultaneous zero modes.
+This gives $1,1,2,5,14,42,132$ for $n=0,2,4,6,8,10,12$ in
+\cite[Table~III]{mbss}.
+\end{corollary}
+\begin{proof}
+Write $\tau^z=+1$ for $X_1$ and $-1$ for $X_2$.
+Conjugating the even-centred pseudospins by $\tau^x$ leaves $H_3$
+unchanged and gives, in any fragment,
+$H_3=2J_x$, $H_s=6J_z+dI$, where
+$d=n_{\rm odd}-n_{\rm even}$ and $J_\alpha$ is total spin for
+$n$ spin-$1/2$ factors. For $d=0$, a vector killed by $J_x$ and
+$J_z$ is also killed by $J_y$, hence by $J_+=J_x+iJ_y$.
+On the weight-zero space, conversely, $J_+v=0$ implies $J_-v=0$
+by $[J_+,J_-]=2J_z$, and therefore $J_xv=0$.
+The map $J_+$ from weight zero onto weight one is surjective:
+its adjoint $J_-$ is injective on weight one, since
+$\|J_-w\|^2=\|J_+w\|^2+2\|w\|^2$ there.
+The two weight spaces have dimensions $\binom{2r}r$ and
+$\binom{2r}{r+1}$, proving \eqref{eq:catalan}.
+If $d\ne0$, a simultaneous zero vector would have $J_xv=0$ and
+$J_zv=-dv/6$. The commutators first give $J_yv=0$, then $J_zv=0$,
+a contradiction. Different placements have disjoint supports,
+so their dimensions add.
+\end{proof}
+
+\begin{corollary}\label{cor:resonance}
+In a fragment with $n$ centres and imbalance $d$, all eigenvalues are
+\begin{equation}\label{eq:fieldspectrum}
+ E_{n,d,k}(\Delta)=\frac{\sqrt{4+9\Delta^2}}2(2k-n)
+                         +\frac\Delta2d,
+ \qquad\text{with multiplicity }\binom nk,\quad 0\leq k\leq n.
+\end{equation}
+For $\Delta\ne0$, an imbalanced fragment has a zero mode precisely
+when, for an allowed $s=2k-n\ne0$,
+\begin{equation}\label{eq:resonance}
+ d^2>9s^2,\qquad
+ \Delta^2=\frac{4s^2}{d^2-9s^2},\qquad s\Delta d<0.
+\end{equation}
+At $L=48$, centres $1,7,13,19,25,31,37,43$ and
+$\Delta=2/\sqrt7$ give 56 zero modes in an imbalanced fragment.
+\end{corollary}
+\begin{proof}
+The conjugation above gives
+$H_\Delta=2J_x+3\Delta J_z+(\Delta/2)dI$.
+Each one-spin term has eigenvalues $\pm\sqrt{4+9\Delta^2}/2$,
+which proves \eqref{eq:fieldspectrum}. Setting it to zero and
+squaring gives \eqref{eq:resonance}; its sign condition removes
+the extraneous square root sign. For the indicated centres all
+cyclic gaps are six and all centres are odd, so $n=d=8$.
+The one-spin magnitude is $4/\sqrt7$; three positive and five
+negative choices have total $-8/\sqrt7$, cancelling the scalar
+$8/\sqrt7$. There are $\binom83=56$ choices.
+\end{proof}
+The source states that an imbalanced fragment's zero-mode count drops
+to zero at \emph{any non-zero value} of $\Delta$
+\cite[Sec.~VI.A, p.~11, first paragraph]{mbss}.
+Equations \eqref{eq:fieldspectrum}--\eqref{eq:resonance} correct that
+statement: at fixed $L$ it holds outside a finite set of field values.
+The small-chain data in Table~II are unchanged. The eigenvalue formula
+itself is already implicit in the source's Eq.~(6.4).
+
+\section{Two further consequences of the same local structure}
+\begin{corollary}\label{cor:exhaustion}
+At $L=14$, the full Hamiltonian $H_3$ has at least 36 linearly
+independent eigenstates at each of $E=2$ and $E=-2$, whereas the
+bubble subspace has exactly 35 at each energy.
+\end{corollary}
+\begin{proof}
+For $j\in\mathbb Z/14\mathbb Z$, let $u_j$ be the computational
+basis state with up spins at $j,j+3$ and $v_j$ that with up spins
+at $j,j+2,j+4$. Directly from Eq.~(2.1) of \cite{mbss},
+$H_3u_j=v_{j-1}+v_j$ and $H_3v_j=u_j+u_{j+1}$.
+The 28 states are distinct. Hence
+$\sum_j(u_j+v_j)$ and $\sum_j(u_j-v_j)$ have energies $2$ and $-2$.
+Neither support is a bubble support: $u_j$ has up spins three apart,
+and $v_j$ has a group of three up spins at successive distances two.
+Bubble supports have isolated up spins or isolated pairs at distance
+two, with distance at least three between different blocks.
+The two vectors are therefore orthogonal to all bubble states.
+Equation \eqref{eq:edge} gives
+$D_{14}(\pm2)=(14/2)\binom51=35$.
+\end{proof}
+This is the $k=0$ instance of the authors' own dispersive construction
+\cite[Sec.~IV, Eqs.~(4.2)--(4.4)]{mbss}, applied at $L=14$.
+It contradicts their literal conjecture on p.~7 that exhaustion at
+$E=\pm\lfloor L/5\rfloor$ is \emph{true for any $L$}.
+It does not decide exhaustion for even $L\geq16$.
+
+\begin{corollary}\label{cor:dynamics}
+Starting from one $X_{1,j}$ bubble in an even chain,
+\begin{equation}\label{eq:dynamics}
+ e^{-itH_3}|X_{1,j}\rangle=
+ \cos t\,|X_{1,j}\rangle-i\sin t\,|X_{2,j}\rangle,
+ \qquad M_s(t)=(-1)^{j+1}(1+3\cos2t).
+\end{equation}
+For a product bubble Fock state with $n$ centres and initial
+pseudospin signs $\eta_j\in\{1,-1\}$, the corresponding formulas are
+$\bigotimes_j e^{-it\tau_j^x}|\eta_j\rangle$ and
+$M_s(t)=-\sum_j(-1)^j(1+3\eta_j\cos2t)$.
+\end{corollary}
+\begin{proof}
+Use $e^{-it\tau^x}=I\cos t-i\tau^x\sin t$ and the staggered
+magnetizations $-4(-1)^j$ and $2(-1)^j$ of $X_{1,j}$ and $X_{2,j}$.
+These are relative to the all-down background, whose staggered
+magnetization is zero. Different bubbles occupy disjoint blocks,
+so their contributions add.
+\end{proof}
+The printed right-hand sides in \cite[Eqs.~(7.1), (7.4)]{mbss} are
+$\cos t\,|X_{1,j}\rangle+\sin t\,|X_{2,j}\rangle$ and
+$(-1)^{j+1}3\cos2t$, respectively.
+Equation \eqref{eq:dynamics} supplies their missing relative phase
+and constant term.
+The period $\pi$ and the diagonal observables in Eqs.~(7.2), (7.3)
+and (7.6) are unchanged.
+
+\section{Source coverage and numerical identities}
+All unqualified locators below refer to arXiv:2106.14897v3.
+The words ``not posed'' distinguish consequences from the source's
+actual assertions or questions.
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\toprule
+Source item & Mathematical coverage\\
+\midrule
+\endhead
+Sec.~III, p.~7, third paragraph, closed-count question &
+Reproved; prior enumerator Hoshino (2007), Brown--Hoshino (2008/2009),
+specialized in \eqref{eq:prior}; alternative proof in
+Theorem~\ref{thm:count}.\\
+Sec.~III, Table I, bubble columns &
+Reproved; prior data Mukherjee et al.\ (2021). All 13 entries below.\\
+Sec.~III, $E\leftrightarrow-E$ and maximum bubble number &
+Reproved; prior proof Mukherjee et al.\ (2021); symmetry and
+$n\leq\lfloor L/5\rfloor$. The endpoint formula \eqref{eq:edge}
+is not posed; proved.\\
+Sec.~III, Eq.~(3.7) &
+Refuted-and-corrected: Proposition~\ref{prop:correction} and the exact
+bound in Corollary~\ref{cor:lower}.\\
+Sec.~III, p.~7, full-packing argument and near-zero growth &
+Reproved; prior proof and qualitative conclusion Mukherjee et al.\
+(2021). Equation \eqref{eq:window} gives an explicit two-parity bound.\\
+Sec.~VI.A, Eq.~(6.9) and missing spatial factor &
+Per-fragment binomial: reproved; prior proof Mukherjee et al.\ (2021).
+Balanced spatial count: not posed as a conjecture; proved in
+Corollary~\ref{cor:balanced}.\\
+Sec.~VI.A, Tables II and III &
+Lower-bound column and simultaneous-zero-mode data reproved;
+prior data Mukherjee et al.\ (2021). The all-$r$ Catalan formula is
+not posed; proved in Corollary~\ref{cor:catalan}.\\
+Sec.~VI.A, p.~11, first paragraph, imbalanced zero modes &
+Refuted-and-corrected by \eqref{eq:resonance} and the 56-mode example
+in Corollary~\ref{cor:resonance}. The underlying spectrum is a
+consequence of the source's Eq.~(6.4).\\
+Sec.~III, p.~7, all-length extremal-energy exhaustion conjecture;
+Sec.~IV, Eq.~(4.4) &
+Refuted (explicit counterexample): Corollary~\ref{cor:exhaustion}
+at $L=14$, using the prior dispersive eigenstates of Mukherjee et al.\
+(2021). The restricted $L\geq16$ question is not covered.\\
+Sec.~VII, Eqs.~(7.1)--(7.6) &
+Eqs.~(7.1), (7.4): refuted-and-corrected in
+Corollary~\ref{cor:dynamics}; the other stated diagonal observables
+and the period are reproved; prior results Mukherjee et al.\ (2021).\\
+Sec.~VIII, Eqs.~(8.7)--(8.9), bubble configurations &
+The same count under the source's spin/gauge bijection; no additional
+spectral assertion.\\
+Sec.~III, p.~7, non-bubble integer-state growth and volume-law question;
+Secs.~V, VI.B--C, IX, non-bubble dynamics, higher-dimensional models
+and Floquet realization &
+Not covered. These require information beyond independent bubble
+fragments. The local counting argument alone does not settle them.\\
+Guo (2007), p.~2, last remark; Mansour--Sun separation problem &
+The ordinary-gap case is reproved in Corollary~\ref{cor:spacing};
+prior proof Kaplansky (1943), as recorded by Guo (2007).
+The general-step purely bijective problem is not covered.\\
+\bottomrule
+\end{longtable}
+\endgroup
+For comparison with the bubble columns of Table I,
+\begin{center}
+\begin{tabular}{@{}c|rrrrr@{}}
+\toprule
+$L\backslash E$&0&1&2&3&4\\\midrule
+16&113&64&56&16&0\\
+18&163&198&81&60&0\\
+20&251&440&130&140&5\\\bottomrule
+\end{tabular}
+\end{center}
+The source's full-spectrum entries are different, for example 57
+rather than 56 at $(L,E)=(16,2)$.
+
+\paragraph{Mathematical verification coverage.}
+The pinned Lean declaration is\par\noindent
+\href{https://github.com/the-omega-institute/trureturing/blob/f7ba557ae2a5d2c3a3a519e0713d65ac86af2973/D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.lean}{\texttt{BubbleEigenstateDegeneracy.result}}.
+Its statement is \eqref{eq:main} for admissible centre sets and their
+$X$-label subsets, with $L\geq5$ and integer $E$.
+The composition-cardinality declaration it uses is\par\noindent
+\href{https://github.com/the-omega-institute/trureturing/blob/f7ba557ae2a5d2c3a3a519e0713d65ac86af2973/D5/S3/Combinatorics/Geometry/MiuraRunCompositions.lean}{\texttt{MiuraRunCompositions.positive\_lengths\_card}}:\par\noindent
+positive indexed compositions of $N$ into $r\geq1$ parts number
+$\binom{N-1}{r-1}$ when $r\leq N$.
+The spin-chain interpretation, parity refinement, Catalan dimensions,
+resonance criterion, lower bounds and corrections have written proofs
+given here. The accompanying integer checker enumerates
+all centre subsets and labels for $5\leq L\leq22$, checks the 13 source
+table entries, and checks the edge counterexample. It also compares
+\eqref{eq:main} for $5\leq L\leq300$ with the independent weighted
+recurrence $F_L=F_{L-1}+(z+z^{-1})F_{L-5}$,
+$F_0=5$, $F_1=\cdots=F_4=1$.
+This recurrence follows by taking traces of the five-state cycle
+automaton with transitions $0\to0$ of weight 1, $0\to4$ of weight
+$z+z^{-1}$, and $4\to3\to2\to1\to0$ of weight 1.
+Closed walks record a centre followed by four unoccupied sites;
+the empty configuration gives the constant term 1. The transition
+matrix satisfies $T^5=T^4+(z+z^{-1})I$, giving the recurrence.
+The same polynomial recurrence and initial values appear in
+\cite[pp.~13--14]{hoshino} and \cite[p.~2296]{bh} before specialization.
+The parity checker separately enumerates centre sets for even
+$6\leq L\leq24$, reproduces Table~II, computes exact raising-map ranks
+for $n=2,4,6,8$, checks the 28-state non-bubble support at $L=14$,
+and verifies the 256 physical basis states and 2048 transitions of
+the indicated $L=48$ fragment. These are finite checks; the
+all-length assertions have the written proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{mbss}
+B.~Mukherjee, D.~Banerjee, K.~Sengupta and A.~Sen,
+\emph{Minimal model for Hilbert space fragmentation with local constraints},
+Physical Review B \textbf{104}, 155117 (2021),
+\href{https://doi.org/10.1103/PhysRevB.104.155117}{doi:10.1103/PhysRevB.104.155117}.
+Source locators use \href{https://arxiv.org/abs/2106.14897v3}{arXiv:2106.14897v3},
+11 October 2021.
+\bibitem{guo}
+V.~J.~W.~Guo, \emph{A new proof of a theorem of Mansour and Sun},
+European Journal of Combinatorics \textbf{29}, 1582--1584 (2008),
+\href{https://doi.org/10.1016/j.ejc.2007.11.024}{doi:10.1016/j.ejc.2007.11.024};
+\href{https://arxiv.org/abs/0711.2769v1}{arXiv:0711.2769v1}, p.~1,
+including attribution to I.~Kaplansky (1943).
+\bibitem{hoshino}
+R.~Hoshino, \emph{Independence Polynomials of Circulant Graphs},
+Ph.D.\ thesis, Dalhousie University (15 October 2007),
+\href{https://www.mscs.dal.ca/~hoshino/mythesis.pdf}{Sec.~2.1,
+Theorem~2.3, pp.~12--14}.
+\bibitem{bh}
+J.~Brown and R.~Hoshino,
+\emph{Independence polynomials of circulants with an application to music},
+Discrete Mathematics \textbf{309}, 2292--2304 (2009),
+\href{https://doi.org/10.1016/j.disc.2008.05.003}{doi:10.1016/j.disc.2008.05.003};
+available online 11 September 2008.
+\href{https://www.khoury.northeastern.edu/home/rhoshino/papers/gt5.pdf}{Theorem~3.3,
+p.~2295; proof pp.~2296--2297}.
+\bibitem{oeis}
+Y.~Kong, \emph{OEIS A058368},
+\href{https://oeis.org/A058368}{ring placements of width-five molecules};
+\href{https://oeis.org/history?seq=A058368\&start=10}{revision~1,
+16 May 2003}, formula and recurrence.
+\end{thebibliography}
+\medskip\noindent\small
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0).}
+\end{document}

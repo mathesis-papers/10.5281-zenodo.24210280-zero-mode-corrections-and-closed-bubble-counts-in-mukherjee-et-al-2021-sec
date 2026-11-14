@@ -1,0 +1,102 @@
+{
+  "admissible_centre_sets": 1971,
+  "arithmetic": "Python integers; exhaustive centre masks and label assignments",
+  "centre_masks_examined": 8388576,
+  "equation_3_7_counterexample": {
+    "E": 18,
+    "L": 100,
+    "analytic_comparison": "sqrt(1/(10*pi)) > 1/7 and exp(81/10) > 2**8",
+    "bubble_count": 46868350,
+    "n": 19,
+    "n0": 20,
+    "rational_comparison": "7 * 46868350 < 5 * 2**28"
+  },
+  "exhaustive_lengths": {
+    "maximum": 22,
+    "minimum": 5
+  },
+  "full_packing_bound_lengths": {
+    "maximum": 300,
+    "minimum": 5,
+    "multiples_of": 5
+  },
+  "near_zero_even_and_odd_bounds": {
+    "L": "10*m",
+    "m_maximum": 30,
+    "m_minimum": 1,
+    "offset": "|h| <= m/4"
+  },
+  "placement_division": "exact at every coefficient with 5 <= L <= 300",
+  "scope": "Finite checks of the counting identities and counterexample; the all-length statements have written proofs in note.pdf.",
+  "sibling_checks": {
+    "balanced_bubble_zero_modes": {
+      "6": 1,
+      "8": 1,
+      "10": 11,
+      "12": 25,
+      "14": 43,
+      "16": 65,
+      "18": 91,
+      "20": 151,
+      "22": 353,
+      "24": 841
+    },
+    "imbalanced_zero_modes": {
+      "H3_transitions_checked": 2048,
+      "L": 48,
+      "centres_1_based": [
+        1,
+        7,
+        13,
+        19,
+        25,
+        31,
+        37,
+        43
+      ],
+      "delta": "2/sqrt(7)",
+      "multiplicity_in_selected_fragment": 56,
+      "physical_basis_states_checked": 256
+    },
+    "simultaneous_kernel_exact_ranks": "n=2,4,6,8 agree with Catalan numbers",
+    "single_bubble_staggered_at_t_zero": {
+      "L": 10,
+      "actual": 4,
+      "centre_1_based": 1,
+      "printed_eq_7_4": 3
+    },
+    "spectral_exhaustion_counterexample": {
+      "E": 2,
+      "L": 14,
+      "bubble_eigenstates": 35,
+      "extra_eigenvector_support_size": 28,
+      "full_spectrum_multiplicity_lower_bound": 36
+    }
+  },
+  "status": "all exact checks agree",
+  "table_I_rows_E_ascending_from_zero": {
+    "16": [
+      113,
+      64,
+      56,
+      16
+    ],
+    "18": [
+      163,
+      198,
+      81,
+      60
+    ],
+    "20": [
+      251,
+      440,
+      130,
+      140,
+      5
+    ]
+  },
+  "weighted_recurrence_lengths": {
+    "maximum": 300,
+    "minimum": 5
+  }
+}
