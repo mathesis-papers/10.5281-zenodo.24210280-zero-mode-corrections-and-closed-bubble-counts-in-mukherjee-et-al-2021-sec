@@ -1,0 +1,29 @@
+{
+  "duration": "2:48",
+  "id": "001-marked-gaps",
+  "lean": [
+    "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result"
+  ],
+  "narration": {
+    "engine": "Kokoro-82M v1.0 (onnx)",
+    "language": "en",
+    "voice": "af_heart"
+  },
+  "outputs": {
+    "cover": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy_001_cover.jpg",
+    "narrated_720p": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy_001_720p_narrated.mp4"
+  },
+  "publication_basis": "pinned",
+  "released": "2026-11-15",
+  "resolution": "1280x720@30",
+  "style": "trureturing cyberpunk · deterministic canvas",
+  "subject": "https://github.com/the-omega-institute/trureturing",
+  "subtitles": [
+    "zh",
+    "en"
+  ],
+  "summary": "A numbered-ring puzzle reveals the marked-gap bijection, the exact energy count and the boundary between bubble states and the full spectrum.",
+  "summary_zh": "从编号圆环小题出发，解释标记间距双射、精确能量计数，以及泡态与完整谱之间的边界。",
+  "title": "Mark one bubble on the ring",
+  "title_zh": "在圆环上标记一个泡"
+}

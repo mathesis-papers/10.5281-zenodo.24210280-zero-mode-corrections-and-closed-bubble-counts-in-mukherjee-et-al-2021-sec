@@ -1,0 +1,133 @@
+{
+  "voice": "af_heart",
+  "speed": 0.94,
+  "say": {
+    "Lean": "Leen"
+  },
+  "music": {
+    "bpm": 80,
+    "progression": "a-minor"
+  },
+  "scenes": [
+    {
+      "id": "question",
+      "name": "TEN SEATS",
+      "lead": 1.0,
+      "tail": 1.2,
+      "lines": [
+        [
+          "Number ten seats around a ring. Place bubbles so that every gap between consecutive centres is at least five steps.",
+          "把十个座位编上号排成圆环；相邻泡中心沿圆周至少相隔五步。"
+        ],
+        [
+          "Each bubble has a positive or negative energy label. How many arrangements have total energy zero?",
+          "每个泡选正能量或负能量标签；总能量为零的摆法有多少？"
+        ],
+        [
+          "Two centres must sit opposite each other. Five position sets, with two opposite label choices each, plus the empty arrangement, give eleven.",
+          "两个中心必须相对：五组位置各有两种异号标签，再加空摆法，共十一种。"
+        ]
+      ]
+    },
+    {
+      "id": "mark",
+      "name": "MARK A CENTRE",
+      "lead": 1.0,
+      "tail": 1.2,
+      "lines": [
+        [
+          "For a larger ring, first ignore the labels. Mark one centre and read all the gaps clockwise from that mark.",
+          "推广到更大圆环时，先不看标签；标记一个中心，从它出发顺时针读取间距。"
+        ],
+        [
+          "A starting site and an ordered list of gaps recover the whole arrangement. Every unmarked set has one marked version for each centre.",
+          "起点加上有序间距能恢复整个摆法；每组中心有与中心数相同的标记方式。"
+        ],
+        [
+          "That is why we eventually divide by the number of centres. Rotations are still different when the sites are numbered.",
+          "所以最后要除以中心数；位置有编号，旋转后的摆法仍分别计数。"
+        ]
+      ]
+    },
+    {
+      "id": "gaps",
+      "name": "SUBTRACT FOUR",
+      "lead": 1.0,
+      "tail": 1.2,
+      "lines": [
+        [
+          "On sixteen sites, three centres can have gaps five, five and six. Subtract four from every gap: one, one and two remain.",
+          "十六格上，三个中心的间距可以是五、五、六；各减四后剩下一、一、二。"
+        ],
+        [
+          "In general, the remaining positive integers sum to the ring length minus four times the number of centres.",
+          "一般地，这些正整数的总和等于圆环长度减去中心数的四倍。"
+        ],
+        [
+          "Choose cuts between a row of dots to count these ordered splits. Multiply by the possible starting sites, then remove the centre mark.",
+          "在一行点的空隙中选切口，便能数出有序拆分；乘上起点数，再消去中心标记。"
+        ]
+      ]
+    },
+    {
+      "id": "labels",
+      "name": "ADD THE ENERGIES",
+      "lead": 1.0,
+      "tail": 1.2,
+      "lines": [
+        [
+          "Now restore the labels. With k positive labels among n centres, the total energy is twice k minus n.",
+          "现在放回标签；n 个中心中有 k 个正标签，总能量就是二倍 k 减 n。"
+        ],
+        [
+          "So the required number of positive labels is fixed. Choose that many centres, and multiply by the placement count.",
+          "因此正标签数被能量确定；选出这么多个中心，再乘上位置组数。"
+        ],
+        [
+          "An impossible parity or an energy outside the allowed range contributes zero. The empty set contributes one only at zero energy.",
+          "不允许的奇偶性或超出范围的能量贡献为零；空组只在零能量贡献一。"
+        ]
+      ]
+    },
+    {
+      "id": "formula",
+      "name": "THE CLOSED COUNT",
+      "lead": 1.0,
+      "tail": 1.2,
+      "lines": [
+        [
+          "Add the contributions for every possible number of centres. This is the exact closed formula for the numbered bubble arrangements.",
+          "把所有可容纳中心数的贡献相加，就得到编号泡摆法的精确闭式公式。"
+        ],
+        [
+          "The cited Lean theorem checks this finite set count, including the vacuum and parity cases. The marked gap argument explains why it works.",
+          "所引 Lean 定理检查这一有限集计数，包括真空和奇偶情形；标记间距论证解释其机制。"
+        ],
+        [
+          "The cycle enumerator appeared earlier in Hoshino's thesis and in Brown and Hoshino's paper. Ma and Zhang connect it to the energy question and develop refinements and corrections.",
+          "循环图枚举来自 Hoshino 与 Brown、Hoshino 的早期工作；Ma 与 Zhang 将它接到能量问题，并展开细化与修正。"
+        ]
+      ]
+    },
+    {
+      "id": "boundary",
+      "name": "BUBBLES AND BEYOND",
+      "lead": 1.0,
+      "tail": 1.2,
+      "lines": [
+        [
+          "A count of bubble states is not a count of the entire physical spectrum. On fourteen sites, there are thirty-five bubble states at energy two.",
+          "泡态计数并非完整物理谱的计数；十四格链在能量二处有三十五个泡态。"
+        ],
+        [
+          "The source authors also constructed a state outside the bubble space. Adding it gives at least thirty-six independent states at that energy.",
+          "原模型作者还构造了泡空间外的态；加入它后，该能量至少有三十六个独立态。"
+        ],
+        [
+          "Keep the useful formula and its boundary together. The same local structure also reveals balanced zero modes and exceptional resonant fields, explained in the reading.",
+          "把有用的公式与边界一同记住；同一局部结构还揭示平衡零模和特殊共振场，详见阅读版。"
+        ]
+      ]
+    }
+  ]
+}

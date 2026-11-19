@@ -1,0 +1,110 @@
+{
+  "book": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy",
+  "pending_claims": [],
+  "results": {
+    "closed-count": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s1",
+      "gids": [
+        "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result"
+      ],
+      "comparison_verdict": "same",
+      "compared_public_gid": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result",
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973"
+    },
+    "general-spacing": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s2",
+      "gids": [],
+      "comparison_verdict": "special case",
+      "compared_public_gid": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result",
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Energy-resolved cycle counts with arbitrary minimum gap",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/68"
+      }
+    },
+    "packing-bound": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s3",
+      "gids": [],
+      "comparison_verdict": "variant",
+      "compared_public_gid": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result",
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Full-packing and two-parity near-zero bubble lower bounds",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/69"
+      }
+    },
+    "printed-bound": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s4",
+      "gids": [],
+      "comparison_verdict": "variant",
+      "compared_public_gid": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result",
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Exact counterexample to the printed positive-exponent bubble bound",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/70"
+      }
+    },
+    "balanced-count": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s5",
+      "gids": [],
+      "comparison_verdict": "variant",
+      "compared_public_gid": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result",
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Parity-refined placements and balanced-fragment zero modes",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/71"
+      }
+    },
+    "catalan-kernel": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s6",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Catalan multiplicity of simultaneous bubble zero modes",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/72"
+      }
+    },
+    "field-resonance": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s7",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Bubble field spectrum and imbalanced zero-mode resonance",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/73"
+      }
+    },
+    "nonexhaustion": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s8",
+      "gids": [],
+      "comparison_verdict": "variant",
+      "compared_public_gid": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result",
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Non-bubble endpoint eigenstates at chain length fourteen",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/74"
+      }
+    },
+    "bubble-dynamics": {
+      "claim": "collected:mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy:3:s9",
+      "gids": [],
+      "comparison_verdict": "none",
+      "compared_public_gid": null,
+      "comparison_commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
+      "formalization_request": {
+        "label": "Correct bubble evolution phase and staggered magnetization offset",
+        "url": "https://github.com/the-omega-institute/trureturing-requests/issues/75"
+      }
+    }
+  },
+  "stage": "complete",
+  "titles": {
+    "en": "Zero-mode corrections and closed bubble counts in Mukherjee et al. (2021, Sec. III, p. 7, third paragraph): extending Hoshino (2007) and Brown–Hoshino (2008)",
+    "zh": "Zero-mode corrections and closed bubble counts in Mukherjee et al. (2021, Sec. III, p. 7, third paragraph): extending Hoshino (2007) and Brown–Hoshino (2008)"
+  },
+  "version": 3,
+  "work": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy"
+}

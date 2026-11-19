@@ -1,0 +1,294 @@
+\documentclass{beamer}
+\input{tbook-deck}
+\title{泡计数、零模与精确修正}
+\subtitle{基于 Ma 与 Zhang 的第三版论文}
+\author{Haobo Ma\inst{1}\and Wenlin Zhang\inst{1,2}}
+\institute{\inst{1}ChronoAI Pte Ltd, Singapore\\\inst{2}National University of Singapore, Singapore}
+\date{2026-11-15}
+\begin{document}
+% Manuscript: Title and author metadata, version 3
+\begin{frame}
+\titlepage
+\note{从一个十座位的题目出发，介绍泡计数与精确的适用边界。原作者名字保持 Latin 拼写。}
+\end{frame}
+% Manuscript: Sections 1--4, overview
+\begin{frame}{报告路线}
+\tableofcontents
+\note{先建立模型与双射，再讲场与零模，最后讲修正及未覆盖问题。}
+\end{frame}
+\section{编号圆环与双射}
+\subsection{主要论证}
+% Manuscript: Section 1: counting question
+\begin{frame}{十个编号位置}
+圆环上连续中心至少相隔五步；$X$ 记 $+1$，$Y$ 记 $-1$。
+\[
+\{1,6\},\{2,7\},\ldots,\{5,10\}.
+\]
+每组位置有 $XY,YX$ 两种零能量标签。
+\begin{block}{先数一个小例子}
+$D_{10}(0)=1+5\times2=11$，其中一来自空摆法。
+\end{block}
+旋转到不同编号位置分别计数。
+\note{先问听众总分为何必须由一个正标签和一个负标签得到。单中心不能贡献零分；三中心放不下。十格例子已经展示真空、间距、标签和带编号计数四个约定。}
+\end{frame}
+% Manuscript: Section 1: relation to the spin chain
+\begin{frame}{为什么泡有正负两档能量}
+三格图案与独立泡算子：
+\[
+ X_1=\uparrow\downarrow\uparrow,\quad
+ X_2=\downarrow\uparrow\downarrow,\quad
+ \tau^x=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\[
+ X=(X_1+X_2)/\sqrt2,\quad Y=(X_1-X_2)/\sqrt2.
+\]
+本征值为 $+1,-1$；固定中心组中 $H_3=\sum_j\tau_j^x$。
+\begin{alertblock}{物理范围}
+原模型取偶数 $L$。这里只计泡空间，不是完整谱。
+\end{alertblock}
+\note{中心间距五保证泡之间有两个朝下自旋。不同中心组的计算基支持不交：孤立上自旋确定 $X_2$，相隔二的一对上自旋确定 $X_1$。这是物理对应的书面论证，不在组合 Lean 声明中。}
+\end{frame}
+% Manuscript: Section 1: Theorem 1 proof
+\begin{frame}{把圆切开：标记一个中心}
+设 $n>0$。从标记中心出发读间距：
+\[
+ d_1+\cdots+d_n=L,\qquad d_i\geq5.
+\]
+令 $r_i=d_i-4$，则
+\[
+ r_1+\cdots+r_n=L-4n,\qquad r_i\geq1.
+\]
+\begin{block}{正整数合成}
+在 $L-4n$ 个点之间选 $n-1$ 个切口：
+$\binom{L-4n-1}{n-1}$ 种。
+\end{block}
+\note{对单中心，唯一间距是 $L$。构造逆映射：选起点，再依次加 $r_i+4$；严格递增的部分和小于 $L$，最后恰好回到起点。这样不遗漏也不重复任何带标记摆法。}
+\end{frame}
+% Manuscript: Section 1: Eq. placement; Theorem 1 proof
+\begin{frame}{为什么除以中心数}
+起点有 $L$ 种；每个中心组有 $n$ 个标记方式：
+\[
+ nA_{L,n}=L\binom{L-4n-1}{n-1}.
+\]
+\[
+ A_{L,n}=\frac Ln\binom{L-4n-1}{n-1},
+ \qquad1\leq n\leq\lfloor L/5\rfloor.
+\]
+\begin{block}{不需要修正旋转对称}
+位置始终带编号；除法是消去标记，不是对旋转取商。
+\end{block}
+\note{整除由双射保证，所以系数为整数。用 $M=L-4n$ 及 $\binom{M-1}{n-1}=n\binom Mn/M$ 得到另一种系数形式。不要把项 $L\binom{\cdot}{\cdot}/n$ 误读为先对 $L/n$ 向下取整。}
+\end{frame}
+% Manuscript: Section 1: Theorem 1, thm:count
+\begin{frame}{闭式能量计数}
+\begin{bookresult}{closed-count}
+对所有 $L\geq5$、$E\in\mathbb Z$，
+\[
+D_L(E)=\mathbf1_{E=0}+\sum_{n=1}^{\lfloor L/5\rfloor}
+\frac Ln\binom{L-4n-1}{n-1}b_n(E).
+\]
+\end{bookresult}
+\[
+b_n(E)=\begin{cases}\binom n{(n+E)/2},&|E|\leq n,\ n+E\text{ 为偶数},\\0,&\text{其他情形}.\end{cases}
+\]
+标签中 $k$ 个 $X$ 给出 $E=2k-n$。
+\note{公式允许奇数 $L$，虽然物理原模型取偶数长度。强调 $E$ 可以为负数；标签条件在不允许的奇偶与范围时给零，不能把半整数直接代进组合数。空组只在 $E=0$ 贡献一。}
+\end{frame}
+% Manuscript: Section 1: Corollary 2; prior enumeration
+\begin{frame}{一般间距与已有枚举}
+原文推论 2：对 $s\geq2,L\geq s$，用 $s-1$ 替代四，求和上限为 $\lfloor L/s\rfloor$。
+\[
+ A^{(s)}_{L,n}=\frac Ln\binom{L-(s-1)n-1}{n-1}.
+\]
+\begin{block}{历史与机制}
+Kaplansky：间隔系数。Hoshino、Brown--Hoshino：循环图幂的独立集多项式。
+\[
+D_L(E)=[z^E]I(C_L^4,z+z^{-1}).
+\]
+\end{block}
+\note{推论 2 的论证把间距减去 $s-1$。所引 Lean 公式的间距固定为五。独立集指不选冲突顶点的集合；在 $C_L^4$ 中，圆周距离至多四就是冲突。Kong 的无标签总数在 OEIS A058368 的 2003 年记录中已出现。}
+\end{frame}
+\section{下界与修正}
+\subsection{主要论证}
+% Manuscript: Section 2: Corollary 3, cor:lower
+\begin{frame}{五个满摆与指数下界}
+若 $L=5q$，满摆的所有间距均为五：
+\[
+ D_{5q}(2k-q)\geq5\binom qk,\qquad0\leq k\leq q.
+\]
+原文推论 3 进一步给出，对 $m\geq1$，
+\[
+ D_{10m}(2h+\delta)\geq\frac{5\,4^m}{2m+1}e^{-4h^2/m},
+\]
+$h\in\mathbb Z,\ |h|\leq m/4,\ \delta\in\{0,1\}$。
+\begin{block}{为什么两种能量奇偶性都有？}
+偶能量用满摆；奇能量从满摆中删掉一个中心。
+\end{block}
+\note{2021 年原文已有偶数 $q$ 的五个满摆思路。中央系数至少为平均值 $4^m/(2m+1)$。离中心系数比为 $\prod_{j=1}^{|h|}(m-j+1)/(m+j)\geq e^{-4h^2/m}$。删中心的贡献为 $10m\binom{2m-1}{m+h}=5(m-h)\binom{2m}{m+h}$。}
+\end{frame}
+% Manuscript: Section 2: Proposition 4, prop:correction
+\begin{frame}{一个精确数修正印式}
+原文式 (3.7) 印出的正指数表达式为
+\[
+R(q,k)=5\,2^q\sqrt{2/(\pi q)}\,e^{2q(k/q-1/2)^2}.
+\]
+取 $q=20,k=19$，则
+\[
+ D_{100}(18)=\frac{100}{18}\binom{27}{17}+100=46\,868\,350.
+\]
+\[
+ R(20,19)>5\,2^{28}/7>46\,868\,350.
+\]
+\begin{alertblock}{原文命题 4}
+该印式不是全范围下界；用精确二项式下界替代。
+\end{alertblock}
+\note{只有 $n=18,20$ 有贡献。用 $\pi<4,e>2$ 得 $\sqrt{1/(10\pi)}>1/7$ 以及 $e^{81/10}>2^8$。这保留近零态指数增长，并不否定原文的整个构造。}
+\end{frame}
+\section{外场与零模}
+\subsection{主要论证}
+% Manuscript: Section 3: definitions and Corollary 5
+\begin{frame}{外场、平衡与零模}
+对偶数 $L$，
+\[
+ H_\Delta=H_3+\frac\Delta2 H_s,\qquad
+ H_s=\sum_j(-1)^j\sigma_j^z.
+\]
+零模是算子送到零的向量。平衡表示 $r$ 个奇中心、$r$ 个偶中心。
+\[
+\text{局部能量}=\pm\sqrt{1+9\Delta^2/4}.
+\]
+\begin{block}{每个场强下的零模}
+平衡取消整体偏移：选 $r$ 个正档，共 $\binom{2r}r$ 种。
+\end{block}
+\note{强调 $\Delta$ 为任意实数。这里零模的数目不随场变，但零模向量可以变。不要提前把它等同于同时被 $H_3,H_s$ 消去的向量。}
+\end{frame}
+% Manuscript: Section 3: Corollary 5, cor:balanced
+\begin{frame}{奇偶细化补上空间因子}
+原文推论 5：$B_{L,r}$ 数平衡中心组。
+\[
+ B_{L,r}=\frac L2\sum_{k=1}^r\frac1k
+ \binom{r-1}{k-1}^{\!2}
+ \binom{L/2-4r+k-1}{2r-1}.
+\]
+\[
+ Z_L^{\rm bal}=1+\sum_{r=1}^{\lfloor L/10\rfloor}B_{L,r}\binom{2r}r.
+\]
+$Z_{16}^{\rm bal}=65,\ Z_{18}^{\rm bal}=91,\ Z_{20}^{\rm bal}=151$。
+\begin{block}{论证机制}
+奇偶串各有 $k$ 个连续段：变奇偶的间距至少五，其余至少六。
+\end{block}
+\note{对 $r\geq1$，不合法二项式系数取零。扣掉 $12r-2k$ 的最小长度，余量以二为单位分配给 $2r$ 个间距。有指标奇偶字数量为 $(2r/k)\binom{r-1}{k-1}^2$。起点按奇偶各有 $L/2$ 种，除去 $2r$ 个中心标记即得系数。}
+\end{frame}
+% Manuscript: Section 3: Corollary 6, cor:catalan
+\begin{frame}{同时为零：为何是 Catalan 数}
+原文推论 6：平衡 $2r$ 中心片段中，
+\[
+ \dim(\ker H_3\cap\ker H_s)
+ =\binom{2r}r-\binom{2r}{r+1}=C_r.
+\]
+\[
+ 1,1,2,5,14,42,132\quad(r=0,1,\ldots,6).
+\]
+\begin{block}{升算子与维数差}
+权零空间 $\xrightarrow{\ J_+\ }$ 权一空间为满射。
+核的维数等于定义域维数减去像空间维数。
+\end{block}
+泡空间总数为 $1+\sum_{r\geq1}B_{L,r}C_r$。
+\note{局部共轭后 $H_3=2J_x,H_s=6J_z+dI$。平衡时 $d=0$，由对易关系同时零核等于权零中 $J_+$ 的核。伴随 $J_-$ 在权一上满足 $\|J_-w\|^2=\|J_+w\|^2+2\|w\|^2$，故单射，所以 $J_+$ 满射。若 $d\ne0$，对易关系迫使 $J_zv=0=-dv/6$，不存在非零同时零模。}
+\end{frame}
+% Manuscript: Section 3: Corollary 7, cor:resonance
+\begin{frame}{不平衡片段的共振条件}
+原文推论 7；$d=n_{\rm odd}-n_{\rm even}$：
+\[
+ E_{n,d,k}(\Delta)=\frac{\sqrt{4+9\Delta^2}}2(2k-n)+\frac\Delta2d,
+\]
+重数 $\binom nk$，$0\leq k\leq n$。
+对 $\Delta\ne0,d\ne0$，零模等价于存在允许的 $s=2k-n\ne0$，使
+\[
+ d^2>9s^2,\quad \Delta^2=\frac{4s^2}{d^2-9s^2},\quad s\Delta d<0.
+\]
+\begin{alertblock}{不能丢掉符号条件}
+平方解方程会引入伪解。固定长度只有有限多个例外场强。
+\end{alertblock}
+\note{谱来自 $2J_x+3\Delta J_z+(\Delta/2)dI$。对每个二态泡对角化再相加即可。零模条件是让局部和与整体偏移抵消；平方后的分母必须为正，原方程要求两项异号。}
+\end{frame}
+% Manuscript: Section 3: Corollary 7 example
+\begin{frame}{四十八格上的五十六个零模}
+中心为 $1,7,13,19,25,31,37,43$；所有间距为六。
+\[
+ n=d=8,\qquad\Delta=2/\sqrt7.
+\]
+\[
+ \underbrace{(3-5)\frac4{\sqrt7}}_{\text{局部能量和}}
+ +\underbrace{\frac8{\sqrt7}}_{\text{整体偏移}}=0,
+ \qquad\binom83=56.
+\]
+\begin{alertblock}{修正的是无例外表述}
+不平衡片段在特殊非零场强可以有零模；不是同时零模。
+\end{alertblock}
+\note{最后一个中心到第一个中心的间距也为六，不能只检查直线上的相邻中心。所有中心为奇数，故 $d=8$。选 $k=3$ 得 $s=-2$，满足符号条件。原文 VI.A 节的小尺寸数据不因这个更大长度例外而改变。}
+\end{frame}
+\section{物理边界}
+\subsection{主要论证}
+% Manuscript: Section 4: Corollary 8, cor:exhaustion
+\begin{frame}{三十五个泡态并未耗尽}
+原文推论 8：$L=14$ 时，
+\[
+ D_{14}(\pm2)=\frac{14}{2}\binom51=35.
+\]
+设 $u_j$ 上自旋在 $j,j+3$；$v_j$ 在 $j,j+2,j+4$。
+\[
+ H_3u_j=v_{j-1}+v_j,\quad H_3v_j=u_j+u_{j+1}.
+\]
+所以 $\sum_j(u_j\pm v_j)$ 的能量为 $\pm2$，且与泡空间正交。
+\begin{alertblock}{准确边界}
+完整谱各至少 36；不解决偶数 $L\geq16$ 的耗尽问题。
+\end{alertblock}
+\note{这 28 个计算基态互不相同。支持不含泡图案，因此正交性来自基态支持不交。额外态来自 2021 年作者自己的色散构造；本文把其用于十四格。没有主张最小反例。}
+\end{frame}
+% Manuscript: Section 4: Corollary 9, cor:dynamics
+\begin{frame}{一个相位和一个常数项}
+原文推论 9：单泡初态 $X_{1,j}$，$t\in\mathbb R$：
+\[
+ e^{-itH_3}|X_{1,j}\rangle=
+ \cos t|X_{1,j}\rangle-i\sin t|X_{2,j}\rangle.
+\]
+\[
+ M_s(t)=(-1)^{j+1}(1+3\cos2t).
+\]
+\begin{block}{推导只需二态代数}
+$e^{-it\tau^x}=I\cos t-i\tau^x\sin t$。
+两图案的磁化为 $-4(-1)^j$ 和 $2(-1)^j$。
+\end{block}
+原文式 (7.1)、(7.4) 缺相对相位、常数项；周期仍为 $\pi$。
+\note{对角可观测量按 $\cos^2t,\sin^2t$ 加权。对初始符号为 $\eta_j=\pm1$ 的乘积态，演化为 $\bigotimes_j e^{-it\tau_j^x}|\eta_j\rangle$，磁化为 $-\sum_j(-1)^j(1+3\eta_j\cos2t)$。这里偶数链的全朝下背景贡献为零。}
+\end{frame}
+\section{证据与来源}
+\subsection{主要论证}
+% Manuscript: Source coverage and mathematical verification coverage
+\begin{frame}{哪些结论被直接检查}
+\begin{block}{Lean 计数声明的完整范围}
+有限中心集及其 $X$ 子集；$L\geq5,E\in\mathbb Z$；真空、单中心、负能量、奇偶条件均包含。
+\end{block}
+物理对应、一般间距、下界、场谱、Catalan 核、非泡态和演化有本文所述书面论证，超出该声明。
+\begin{alertblock}{本工作不回答}
+非泡态增长、体积律、高维模型、Floquet 实现，以及偶数 $L\geq16$ 的端点耗尽问题。
+\end{alertblock}
+\note{区分数学陈述的形式化与平台记录。这里没有把整篇论文标成全部经过 Lean。主公式中的自然除法由已读的精确放置计数证明支持；物理解释需要额外的算子论证。}
+\end{frame}
+% Manuscript: Source bibliography; prior-work paragraph
+\begin{frame}{来源与贡献路线}
+\small
+Mukherjee, Banerjee, Sengupta, Sen (2021)：模型、局部片段、满摆和色散态。\par
+Hoshino (2007)，Brown--Hoshino (2008/2009)：先前循环图枚举；Kaplansky (1943)、Kong (2003)。\par
+Ma, Zhang (第三版)：能量计数的标记间距证明、奇偶细化、Catalan 维数和所述修正。\medskip
+
+\href{https://doi.org/10.1103/PhysRevB.104.155117}{2021 年模型文献}\quad
+\href{https://doi.org/10.1016/j.disc.2008.05.003}{Brown--Hoshino 文献}\par
+欢迎\href{https://github.com/the-omega-institute/trureturing-requests/issues}{参与形式化}平衡计数、Catalan 核维数或场共振；阅读版为每项结果提供了对应任务。
+\note{论文原题为 Zero-mode corrections and closed bubble counts in Mukherjee et al. (2021, Sec. III, p. 7, third paragraph): extending Hoshino (2007) and Brown--Hoshino (2008)。八个具体请求链接在阅读版中逐项给出。避免为翻译另开请求；原数学作者与形式化贡献者分别署名。}
+\end{frame}
+\appendix
+% Manuscript: Mathematical verification coverage, generated ledger
+\FormalVerification
+\end{document}

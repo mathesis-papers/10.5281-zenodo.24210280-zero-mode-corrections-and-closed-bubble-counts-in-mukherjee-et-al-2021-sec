@@ -30,3 +30,44 @@ Haobo Ma, Wenlin Zhang (2026). Zero-mode corrections and closed bubble counts in
 ## Contributions
 
 Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<!-- Mathesis generated repository guide; refresh with paper.py front. -->
+
+## Reading and materials
+
+[Paper site](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/) · [Frozen PDF](paper.pdf) · [Citation](CITATION.cff)
+
+[中文阅读](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/zh/) · [Read in English](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/en/)
+
+[Slides](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/slides/) ([sources](books/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/slides/)) · [Videos](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/films/) ([sources](books/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/films/))
+
+These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mathesis-materials.json).
+
+## Book and formalization
+
+Catalog formalization status above is separate from the statement comparisons below. A nearby declaration does not verify the complete written result.
+
+| Book result | Comparison with formal base | Compared declaration |
+|---|---|---|
+| `closed-count` | same | `D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result` |
+| `general-spacing` | special case | `D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result` |
+| `packing-bound` | variant | `D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result` |
+| `printed-bound` | variant | `D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result` |
+| `balanced-count` | variant | `D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result` |
+| `catalan-kernel` | none | — |
+| `field-resonance` | none | — |
+| `nonexhaustion` | variant | `D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result` |
+| `bubble-dynamics` | none | — |
+
+Book stage: **complete**; 0 pending claims. [Statement comparisons](.mathesis/REVIEW.md).
+
+## Repository map
+
+| Zone | Location |
+|---|---|
+| Paper record | `paper.json`, `CITATION.cff`, `paper.pdf`, `manuscript/`, `formalization/nodes.json`, `LICENSES/`, `.mathesis/` |
+| Content | `books/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/`: Chinese/English text, figures, visualizations, videos, slides, assets |
+| Machinery | Upstream and layer managed paths; update with `tbook template update` |
+| Repository front | This README, changelog, contribution guide, licence, project/site/pin configuration, `template.d/` |
+
+See [the enforced layout](docs/layer-mathesis/LAYOUT.md). Preparation run records and built outputs stay outside the committed tree.

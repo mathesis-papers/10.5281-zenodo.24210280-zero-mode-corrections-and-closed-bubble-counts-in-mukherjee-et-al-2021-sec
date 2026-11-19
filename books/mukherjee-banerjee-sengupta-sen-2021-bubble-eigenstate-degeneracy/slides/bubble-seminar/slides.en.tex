@@ -1,0 +1,294 @@
+\documentclass{beamer}
+\input{tbook-deck}
+\title{Bubble counts, zero modes and exact corrections}
+\subtitle{An explanation of Ma and Zhang, version 3}
+\author{Haobo Ma\inst{1}\and Wenlin Zhang\inst{1,2}}
+\institute{\inst{1}ChronoAI Pte Ltd, Singapore\\\inst{2}National University of Singapore, Singapore}
+\date{2026-11-15}
+\begin{document}
+% Manuscript: Title and author metadata, version 3
+\begin{frame}
+\titlepage
+\note{Start with a ten-seat puzzle and develop bubble counting with its exact boundaries. Preserve the recorded author names.}
+\end{frame}
+% Manuscript: Sections 1--4, overview
+\begin{frame}{Outline}
+\tableofcontents
+\note{Build the model and bijection first, then fields and zero modes, followed by corrections and limits.}
+\end{frame}
+\section{Rings and gaps}
+\subsection{Argument}
+% Manuscript: Section 1: counting question
+\begin{frame}{Ten numbered positions}
+Consecutive centres on the ring are at least five steps apart. Label $X$ contributes $+1$; label $Y$ contributes $-1$.
+\[
+\{1,6\},\{2,7\},\ldots,\{5,10\}.
+\]
+Each position set admits $XY,YX$ at zero energy.
+\begin{block}{A first exact example}
+$D_{10}(0)=1+5\times2=11$, including the empty arrangement.
+\end{block}
+Rotations to different numbered sites count separately.
+\note{Ask why two centres need one positive and one negative label. One centre cannot contribute zero energy; three centres cannot fit. This example introduces the vacuum, spacing, labels and distinguished sites before the general formula.}
+\end{frame}
+% Manuscript: Section 1: relation to the spin chain
+\begin{frame}{Why bubbles have two energies}
+Three-site patterns and the local bubble operator:
+\[
+ X_1=\uparrow\downarrow\uparrow,\quad
+ X_2=\downarrow\uparrow\downarrow,\quad
+ \tau^x=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\[
+ X=(X_1+X_2)/\sqrt2,\quad Y=(X_1-X_2)/\sqrt2.
+\]
+Energies are $+1,-1$; for fixed centres, $H_3=\sum_j\tau_j^x$.
+\begin{alertblock}{Physical scope}
+The source model uses even $L$. We count the bubble space.
+\end{alertblock}
+\note{Spacing five leaves two down spins between three-site units. Distinct centre sets have disjoint basis supports: an isolated up spin identifies $X_2$, and a pair two sites apart identifies $X_1$. This physical identification is a written argument outside the combinatorial Lean statement.}
+\end{frame}
+% Manuscript: Section 1: Theorem 1 proof
+\begin{frame}{Cut the circle at a marked centre}
+Let $n>0$. Read gaps from a marked centre:
+\[
+ d_1+\cdots+d_n=L,\qquad d_i\geq5.
+\]
+Set $r_i=d_i-4$. Then
+\[
+ r_1+\cdots+r_n=L-4n,\qquad r_i\geq1.
+\]
+\begin{block}{Positive compositions}
+Choose $n-1$ cuts between $L-4n$ dots:
+$\binom{L-4n-1}{n-1}$ possibilities.
+\end{block}
+\note{For a singleton the sole gap is $L$. For the inverse map, choose the starting site and successively add $r_i+4$. Strictly increasing partial sums are below $L$, and the last gap returns exactly to the start. Thus no marked placement is lost or duplicated.}
+\end{frame}
+% Manuscript: Section 1: Eq. placement; Theorem 1 proof
+\begin{frame}{Why divide by the number of centres?}
+There are $L$ starts and $n$ ways to mark each centre set:
+\[
+ nA_{L,n}=L\binom{L-4n-1}{n-1}.
+\]
+\[
+ A_{L,n}=\frac Ln\binom{L-4n-1}{n-1},
+ \qquad1\leq n\leq\lfloor L/5\rfloor.
+\]
+\begin{block}{Rotational symmetry needs no correction}
+Sites remain numbered. Division removes the mark; it does not identify rotations.
+\end{block}
+\note{The bijection proves exact divisibility and integrality. With $M=L-4n$, use $\binom{M-1}{n-1}=n\binom Mn/M$ for the alternative expression. In the Lean natural quotient, the full product is divided by $n$; one does not first round $L/n$ down.}
+\end{frame}
+% Manuscript: Section 1: Theorem 1, thm:count
+\begin{frame}{The closed energy count}
+\begin{bookresult}{closed-count}
+For every $L\geq5$ and $E\in\mathbb Z$,
+\[
+D_L(E)=\mathbf1_{E=0}+\sum_{n=1}^{\lfloor L/5\rfloor}
+\frac Ln\binom{L-4n-1}{n-1}b_n(E).
+\]
+\end{bookresult}
+\[
+b_n(E)=\begin{cases}\binom n{(n+E)/2},&|E|\leq n,\ n+E\text{ even},\\0,&\text{otherwise}.\end{cases}
+\]
+With $k$ labels $X$, energy is $E=2k-n$.
+\note{The combinatorial theorem also allows odd $L$, although the physical source uses even lengths. Energy may be negative. The explicit parity and range condition prevents using a half-integer binomial index. The empty set contributes only at $E=0$.}
+\end{frame}
+% Manuscript: Section 1: Corollary 2; prior enumeration
+\begin{frame}{General gaps and earlier enumeration}
+Source Corollary 2: for $s\geq2,L\geq s$, replace four by $s-1$ and sum to $\lfloor L/s\rfloor$.
+\[
+ A^{(s)}_{L,n}=\frac Ln\binom{L-(s-1)n-1}{n-1}.
+\]
+\begin{block}{History and mechanism}
+Kaplansky: the spacing coefficient. Hoshino and Brown--Hoshino: independence polynomials of cycle powers.
+\[
+D_L(E)=[z^E]I(C_L^4,z+z^{-1}).
+\]
+\end{block}
+\note{For Corollary 2, subtract $s-1$ from every gap. The cited Lean formula fixes the gap at five. An independent set selects no conflicting vertices; in $C_L^4$ the conflict is circular distance at most four. Kong recorded the unlabelled total in OEIS A058368 in 2003.}
+\end{frame}
+\section{Bounds}
+\subsection{Argument}
+% Manuscript: Section 2: Corollary 3, cor:lower
+\begin{frame}{Five full packings and a lower bound}
+If $L=5q$, full packing forces every gap to equal five:
+\[
+ D_{5q}(2k-q)\geq5\binom qk,\qquad0\leq k\leq q.
+\]
+Source Corollary 3 further gives, for $m\geq1$,
+\[
+ D_{10m}(2h+\delta)\geq\frac{5\,4^m}{2m+1}e^{-4h^2/m},
+\]
+$h\in\mathbb Z,\ |h|\leq m/4,\ \delta\in\{0,1\}$.
+\begin{block}{Why both energy parities?}
+Use full packings for even energies; delete a centre for odd energies.
+\end{block}
+\note{The 2021 paper already gives the five-packing idea for even $q$. The central coefficient is at least its average $4^m/(2m+1)$. The off-centre ratio is $\prod_{j=1}^{|h|}(m-j+1)/(m+j)\geq e^{-4h^2/m}$. Deletion contributes $10m\binom{2m-1}{m+h}=5(m-h)\binom{2m}{m+h}$.}
+\end{frame}
+% Manuscript: Section 2: Proposition 4, prop:correction
+\begin{frame}{An exact count corrects a printed bound}
+The source's Eq. (3.7) prints a positive exponent:
+\[
+R(q,k)=5\,2^q\sqrt{2/(\pi q)}\,e^{2q(k/q-1/2)^2}.
+\]
+Take $q=20,k=19$. Then
+\[
+ D_{100}(18)=\frac{100}{18}\binom{27}{17}+100=46\,868\,350.
+\]
+\[
+ R(20,19)>5\,2^{28}/7>46\,868\,350.
+\]
+\begin{alertblock}{Source Proposition 4}
+The printed expression fails as a global lower bound. Use the exact binomial bound.
+\end{alertblock}
+\note{Only $n=18,20$ contribute. From $\pi<4,e>2$, obtain $\sqrt{1/(10\pi)}>1/7$ and $e^{81/10}>2^8$. This correction preserves exponential growth near zero and does not invalidate the construction.}
+\end{frame}
+\section{Zero modes}
+\subsection{Argument}
+% Manuscript: Section 3: definitions and Corollary 5
+\begin{frame}{Fields, balance and zero modes}
+For even $L$,
+\[
+ H_\Delta=H_3+\frac\Delta2 H_s,\qquad
+ H_s=\sum_j(-1)^j\sigma_j^z.
+\]
+A zero mode is a vector sent to zero. Balance means $r$ odd and $r$ even centres.
+\[
+\text{Local energies}=\pm\sqrt{1+9\Delta^2/4}.
+\]
+\begin{block}{Zero modes at each field strength}
+Balance cancels the shift: choose $r$ positive energies in $\binom{2r}r$ ways.
+\end{block}
+\note{Here $\Delta$ is any real number. The number of zero modes is constant with field, but their vectors may change. Do not identify them with vectors annihilated by $H_3$ and $H_s$ separately.}
+\end{frame}
+% Manuscript: Section 3: Corollary 5, cor:balanced
+\begin{frame}{Parity refinement supplies the spatial factor}
+Source Corollary 5: $B_{L,r}$ counts balanced centre sets.
+\[
+ B_{L,r}=\frac L2\sum_{k=1}^r\frac1k
+ \binom{r-1}{k-1}^{\!2}
+ \binom{L/2-4r+k-1}{2r-1}.
+\]
+\[
+ Z_L^{\rm bal}=1+\sum_{r=1}^{\lfloor L/10\rfloor}B_{L,r}\binom{2r}r.
+\]
+$Z_{16}^{\rm bal}=65,\ Z_{18}^{\rm bal}=91,\ Z_{20}^{\rm bal}=151$.
+\begin{block}{Mechanism}
+With $k$ runs of each parity: changing-parity gaps are at least five; others at least six.
+\end{block}
+\note{For $r\geq1$, invalid binomial coefficients are zero. Subtract the minimum length $12r-2k$ and distribute the remainder in pairs among $2r$ gaps. There are $(2r/k)\binom{r-1}{k-1}^2$ indexed parity words, $L/2$ starts of the required parity, and $2r$ centre marks to remove.}
+\end{frame}
+% Manuscript: Section 3: Corollary 6, cor:catalan
+\begin{frame}{Zero for both: why a Catalan number?}
+Source Corollary 6: in a balanced $2r$-centre fragment,
+\[
+ \dim(\ker H_3\cap\ker H_s)
+ =\binom{2r}r-\binom{2r}{r+1}=C_r.
+\]
+\[
+ 1,1,2,5,14,42,132\quad(r=0,1,\ldots,6).
+\]
+\begin{block}{A raising map and a dimension difference}
+Weight zero $\xrightarrow{\ J_+\ }$ weight one is onto.
+Kernel dimension equals domain dimension minus image dimension.
+\end{block}
+Total in the bubble space: $1+\sum_{r\geq1}B_{L,r}C_r$.
+\note{After local conjugation, $H_3=2J_x,H_s=6J_z+dI$. At $d=0$, commutators identify the simultaneous kernel with the kernel of $J_+$ on weight zero. Its adjoint satisfies $\|J_-w\|^2=\|J_+w\|^2+2\|w\|^2$ on weight one, so is injective; hence $J_+$ is onto. At $d\ne0$, commutators force $J_zv=0=-dv/6$, excluding nonzero simultaneous zero modes.}
+\end{frame}
+% Manuscript: Section 3: Corollary 7, cor:resonance
+\begin{frame}{Resonance in an imbalanced fragment}
+Source Corollary 7; $d=n_{\rm odd}-n_{\rm even}$:
+\[
+ E_{n,d,k}(\Delta)=\frac{\sqrt{4+9\Delta^2}}2(2k-n)+\frac\Delta2d,
+\]
+with multiplicity $\binom nk$, $0\leq k\leq n$.
+For $\Delta\ne0,d\ne0$, a zero mode exists iff some allowed $s=2k-n\ne0$ satisfies
+\[
+ d^2>9s^2,\quad \Delta^2=\frac{4s^2}{d^2-9s^2},\quad s\Delta d<0.
+\]
+\begin{alertblock}{Keep the sign condition}
+Squaring introduces extraneous roots. At fixed length the exceptional fields are finite.
+\end{alertblock}
+\note{Diagonalize the one-spin terms in $2J_x+3\Delta J_z+(\Delta/2)dI$ and add the eigenvalues. A zero mode requires cancellation between the local sum and scalar shift. Squaring forces a positive denominator; the unsquared equation requires opposite signs.}
+\end{frame}
+% Manuscript: Section 3: Corollary 7 example
+\begin{frame}{Fifty-six zero modes on forty-eight sites}
+Centres: $1,7,13,19,25,31,37,43$; every cyclic gap is six.
+\[
+ n=d=8,\qquad\Delta=2/\sqrt7.
+\]
+\[
+ \underbrace{(3-5)\frac4{\sqrt7}}_{\text{local energy sum}}
+ +\underbrace{\frac8{\sqrt7}}_{\text{scalar shift}}=0,
+ \qquad\binom83=56.
+\]
+\begin{alertblock}{Correcting an unrestricted statement}
+An imbalanced fragment can have zero modes at special nonzero fields. These are not simultaneous zero modes.
+\end{alertblock}
+\note{Check the closing gap as well: it too is six. All centres are odd, so $d=8$. Taking $k=3$ gives $s=-2$ and the required sign. This larger-chain example does not change the source's small-chain data in Section VI.A.}
+\end{frame}
+\section{Dynamics}
+\subsection{Argument}
+% Manuscript: Section 4: Corollary 8, cor:exhaustion
+\begin{frame}{Thirty-five bubble states do not exhaust}
+Source Corollary 8: at $L=14$,
+\[
+ D_{14}(\pm2)=\frac{14}{2}\binom51=35.
+\]
+Let $u_j$ have up spins at $j,j+3$; $v_j$ at $j,j+2,j+4$.
+\[
+ H_3u_j=v_{j-1}+v_j,\quad H_3v_j=u_j+u_{j+1}.
+\]
+Then $\sum_j(u_j\pm v_j)$ have energies $\pm2$ and are orthogonal to bubble states.
+\begin{alertblock}{Exact boundary}
+At least 36 full states at each energy; even $L\geq16$ remains undecided here.
+\end{alertblock}
+\note{The 28 basis states are distinct. Their supports contain no bubble patterns, giving orthogonality through disjoint basis supports. These extra states use the 2021 authors' dispersive construction at length fourteen. No smallest-counterexample claim is made.}
+\end{frame}
+% Manuscript: Section 4: Corollary 9, cor:dynamics
+\begin{frame}{A relative phase and a constant term}
+Source Corollary 9: initially $X_{1,j}$, for $t\in\mathbb R$,
+\[
+ e^{-itH_3}|X_{1,j}\rangle=
+ \cos t|X_{1,j}\rangle-i\sin t|X_{2,j}\rangle.
+\]
+\[
+ M_s(t)=(-1)^{j+1}(1+3\cos2t).
+\]
+\begin{block}{Two-state algebra suffices}
+$e^{-it\tau^x}=I\cos t-i\tau^x\sin t$.
+Pattern magnetizations are $-4(-1)^j$ and $2(-1)^j$.
+\end{block}
+Restore phase and offset in Eqs. (7.1), (7.4); the period stays $\pi$.
+\note{Weight the diagonal observable by $\cos^2t,\sin^2t$. For initial product signs $\eta_j=\pm1$, evolution is $\bigotimes_j e^{-it\tau_j^x}|\eta_j\rangle$, with magnetization $-\sum_j(-1)^j(1+3\eta_j\cos2t)$. The all-down background contributes zero on an even chain.}
+\end{frame}
+\section{Sources}
+\subsection{Argument}
+% Manuscript: Source coverage and mathematical verification coverage
+\begin{frame}{What is checked directly?}
+\begin{block}{Full scope of the Lean counting statement}
+Finite centre sets and $X$ subsets; $L\geq5,E\in\mathbb Z$; vacuum, singleton, negative energy and parity cases included.
+\end{block}
+Physical identification, general gaps, bounds, field spectra, Catalan kernels, non-bubble states and dynamics have the written arguments discussed here, beyond that statement.
+\begin{alertblock}{Not decided here}
+Non-bubble growth, volume laws, higher dimensions, Floquet realizations and endpoint exhaustion for even $L\geq16$.
+\end{alertblock}
+\note{Separate the formalized mathematical statement from platform records. The whole paper is not claimed as Lean-checked. Exact placement counting supports natural division in the main formula; the physical interpretation still needs operator arguments.}
+\end{frame}
+% Manuscript: Source bibliography; prior-work paragraph
+\begin{frame}{Sources and a contribution route}
+\small
+Mukherjee, Banerjee, Sengupta, Sen (2021): model, local fragments, full packing and dispersive states.\par
+Hoshino (2007), Brown--Hoshino (2008/2009): earlier cycle enumeration; Kaplansky (1943), Kong (2003).\par
+Ma, Zhang (version 3): marked-gap proof for energy counts, parity refinement, Catalan dimensions and the stated corrections.\medskip
+
+\href{https://doi.org/10.1103/PhysRevB.104.155117}{2021 model paper}\quad
+\href{https://doi.org/10.1016/j.disc.2008.05.003}{Brown--Hoshino paper}\par
+\href{https://github.com/the-omega-institute/trureturing-requests/issues}{Help formalize} balanced counts, Catalan kernels or field resonance. The reading links each result to its task.
+\note{The source paper is Zero-mode corrections and closed bubble counts in Mukherjee et al. (2021, Sec. III, p. 7, third paragraph): extending Hoshino (2007) and Brown--Hoshino (2008). The reading edition links the eight exact shared requests individually. Translations share requests; retain separate attribution for original mathematics and formalization contributions.}
+\end{frame}
+\appendix
+% Manuscript: Mathematical verification coverage, generated ledger
+\FormalVerification
+\end{document}
