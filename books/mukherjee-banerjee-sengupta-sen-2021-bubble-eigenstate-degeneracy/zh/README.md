@@ -273,8 +273,10 @@ Ma 与 Zhang 把这个已有枚举接到 2021 年提出的能量分辨问题，�
 - J. Brown、R. Hoshino，*Independence polynomials of circulants with an application to music*，Discrete Mathematics 309, 2292–2304 (2009；2008 年在线)，[DOI](https://doi.org/10.1016/j.disc.2008.05.003)，定理 3.3。
 - V. J. W. Guo，*A new proof of a theorem of Mansour and Sun*，[DOI](https://doi.org/10.1016/j.ejc.2007.11.024)，第 1 页记录 Kaplansky (1943) 的间隔公式；Y. Kong，[OEIS A058368](https://oeis.org/A058368)，2003 年最早记录。
 
-<style>pre:has(> code[class*="typst"]) { display: none; }</style>
+<section hidden="hidden">
 
 ```{=typst}
 #pagebreak()
 ```
+
+</section>
