@@ -2,16 +2,16 @@
   "files": {
     "pdf": {
       "bytes": 125122,
-      "matches_public": null,
+      "matches_public": true,
       "path": "paper.pdf",
-      "public_sha256": null,
+      "public_sha256": "2732d153a233a18b44e1188049e3ed0eb0a5dd07b23df354d16b2246d5dc962c",
       "sha256": "2732d153a233a18b44e1188049e3ed0eb0a5dd07b23df354d16b2246d5dc962c"
     },
     "source": {
       "bytes": 23398,
-      "matches_public": null,
+      "matches_public": true,
       "path": "source.archive",
-      "public_sha256": null,
+      "public_sha256": "80e4a36468af64e9b9d357a05a1dc4b79adb31097b47396c0aa5b385bb699d98",
       "sha256": "80e4a36468af64e9b9d357a05a1dc4b79adb31097b47396c0aa5b385bb699d98"
     }
   },
@@ -38,6 +38,8 @@
     "license": "CC-BY-4.0",
     "msc": [],
     "pdf": {
+      "bytes": 125122,
+      "sha256": "2732d153a233a18b44e1188049e3ed0eb0a5dd07b23df354d16b2246d5dc962c",
       "url": "/api/v1/collected-papers/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/files/pdf?version=3"
     },
     "previous_version": null,
@@ -46,6 +48,8 @@
     "record": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy",
     "repository_name": "mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy",
     "source": {
+      "bytes": 23398,
+      "sha256": "80e4a36468af64e9b9d357a05a1dc4b79adb31097b47396c0aa5b385bb699d98",
       "url": "/api/v1/collected-papers/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/files/source?version=3"
     },
     "title": "Zero-mode corrections and closed bubble counts in Mukherjee et al. (2021, Sec. III, p. 7, third paragraph): extending Hoshino (2007) and Brown–Hoshino (2008)",
