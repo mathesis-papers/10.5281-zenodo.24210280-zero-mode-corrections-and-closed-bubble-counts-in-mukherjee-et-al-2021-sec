@@ -39,6 +39,8 @@ Original authors are listed above. Formalization contributors and attribution ar
 
 [中文阅读](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/zh/) · [Read in English](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/en/)
 
+[Proof contributions · 证明贡献](docs/layer-mathesis/CONTRIBUTE.md) · [Mathesis task pool · 总任务榜](https://mathesis-omega-research.apps.chrono-ai.fun/formalizations?view=list)
+
 [Slides](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/slides/) ([sources](books/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/slides/)) · [Videos](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/films/) ([sources](books/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/films/))
 
 These are publication routes; available built materials are inventoried in [mathesis-materials.json](https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/mathesis-materials.json).
