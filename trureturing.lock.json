@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "f7ba557ae2a5d2c3a3a519e0713d65ac86af2973",
-  "pinned_at": "2026-11-15T01:43:49Z",
+  "commit": "3f0c5fe6f71062fc08713ba66b9d56e17512eadb",
+  "pinned_at": "2026-12-01T07:03:44Z",
   "declarations": {
     "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy.result": {
       "module": "D5/S3/Quantum/SpinChains/BubbleEigenstateDegeneracy",
