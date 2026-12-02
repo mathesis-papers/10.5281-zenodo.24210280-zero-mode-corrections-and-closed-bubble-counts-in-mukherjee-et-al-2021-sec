@@ -1,6 +1,6 @@
 [site]
 repo = "mathesis-papers/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy"
-base_url = "https://papers.trureturing.org/mukherjee-banerjee-sengupta-sen-2021-bubble-eigenstate-degeneracy/"
+base_url = "https://papers.trureturing.org/10.5281-zenodo.24210280-zero-mode-corrections-and-closed-bubble-counts-in-mukherjee-et-al-2021-sec/"
 post_build = ["bash", "-c", '''if [ -f docs/layer-mathesis/mathesis ]; then exec bash docs/layer-mathesis/mathesis site; else printf '%s\n' 'Mathesis post-build skipped: layer launcher is absent from repository being built'; fi''']
 languages = ["zh", "en"]
 [site.title]
